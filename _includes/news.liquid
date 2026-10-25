@@ -23,6 +23,19 @@
               {% else %}
                 <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
               {% endif %}
+              {% if site.enable_news_celebration and item.celebrate %}
+                {% assign celebration_label = item.celebrate_label | default: 'Celebrate this news' %}
+                <button
+                  type="button"
+                  class="news-celebration-button"
+                  aria-label="{{ celebration_label | escape }}"
+                  title="{{ celebration_label | escape }}"
+                  data-confetti-src="{{ site.third_party_libraries.canvas_confetti.url.js | relative_url | escape }}"
+                  hidden
+                >
+                  <span aria-hidden="true">🎉</span>
+                </button>
+              {% endif %}
             </td>
           </tr>
         {% endfor %}

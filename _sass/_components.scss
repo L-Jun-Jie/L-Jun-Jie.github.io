@@ -146,29 +146,6 @@ ul.task-list input[type="checkbox"] {
     }
   }
 
-  .about-research-interests {
-    margin-top: 1rem;
-    padding-top: 0.8rem;
-    border-top: 1px solid var(--global-divider-color);
-
-    h2 {
-      margin: 0 0 0.55rem;
-      font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
-      font-size: 1.18rem;
-      font-weight: 700;
-      line-height: 1.25;
-    }
-
-    ul {
-      margin: 0;
-      padding-left: 1.15rem;
-    }
-
-    li {
-      margin: 0.18rem 0;
-    }
-  }
-
   .post-title {
     font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
     font-weight: 700;
@@ -774,15 +751,6 @@ html[data-theme="dark"] {
 @media only screen and (max-width: 400px) {
   .wechat-modal > img {
     width: 100%;
-  }
-}
-
-// Distill
-
-.distill {
-  a:hover {
-    border-bottom-color: var(--global-theme-color);
-    text-decoration: none;
   }
 }
 

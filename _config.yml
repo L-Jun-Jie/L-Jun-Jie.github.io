@@ -11,9 +11,9 @@ email: junjieli2026@gmail.com
 contact_note: >
   Feel free to reach out via email — I am always happy to discuss research or collaboration.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Personal academic website of Junjie Li (李浚杰), PhD student at Hunan University. Research interests: constraint solving, Satisfiability Modulo Theories (SMT).
+  Junjie Li (李浚杰), Ph.D. student at Hunan University. Research in constraint solving and program analysis, including SMT solving and constraint sampling.
 footer_text:
-keywords: constraint solving, SMT, satisfiability modulo theories, formal methods, academic website
+keywords: constraint solving, program analysis, SMT, satisfiability modulo theories, constraint sampling, software verification, software testing
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: favicon.svg # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
@@ -22,25 +22,6 @@ baseurl: "" # the subpath of your site, e.g. /blog/. Leave blank for root
 last_updated: false # set to true if you want to display last updated in the footer
 impressum_path: # set to path to include impressum link in the footer, use the same path as permalink in a page, helps to conform with EU GDPR
 back_to_top: true # set to false to disable the back to top button
-
-# -----------------------------------------------------------------------------
-# Theme
-# -----------------------------------------------------------------------------
-
-# repo color theme
-repo_theme_light: default # https://github.com/anuraghazra/github-readme-stats/blob/master/themes/README.md
-repo_theme_dark: dark # https://github.com/anuraghazra/github-readme-stats/blob/master/themes/README.md
-repo_trophies:
-  enabled: true
-  theme_light: flat # https://github.com/ryo-ma/github-profile-trophy
-  theme_dark: gitdimmed # https://github.com/ryo-ma/github-profile-trophy
-
-# External service URLs for repository page
-# To use a different instance or service for displaying GitHub stats and trophies,
-# update these URLs. These are used in the repository templates.
-external_services:
-  github_readme_stats_url: https://github-readme-stats.vercel.app
-  github_profile_trophy_url: https://github-profile-trophy.vercel.app
 
 # -----------------------------------------------------------------------------
 # RSS Feed
@@ -61,6 +42,12 @@ bib_search: true
 
 # Dimensions
 max_width: 930px
+
+# Homepage visitor map (MapMyVisitors)
+visitor_map:
+  enabled: true
+  stats_url: https://mapmyvisitors.com/web/1c91j
+  image_url: https://mapmyvisitors.com/map.png?d=ttsek1zh8Zx94d3J_X55fzusVbARei12q6JwAVtClc8&cl=adb9c8&co=ffffff&ct=647084&w=400&t=m
 
 # -----------------------------------------------------------------------------
 # Open Graph & Schema.org
@@ -94,10 +81,6 @@ blog_name: Junjie Li # blog_name will be displayed in your blog page
 blog_description: Research notes from Junjie Li
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
-
-# Pagination
-pagination:
-  enabled: false
 
 related_blog_posts:
   enabled: false
@@ -164,21 +147,21 @@ kramdown:
 # Includes & excludes
 include: ["_pages", "_scripts"]
 exclude:
+  - AGENTS.md
+  - CLAUDE.md
   - bin/
-  - CONTRIBUTING.md
-  - CUSTOMIZE.md
   - Dockerfile
   - docker-compose.yml
   - docker-compose-slim.yml
-  - FAQ.md
   - Gemfile
   - Gemfile.lock
-  - INSTALL.md
   - LICENSE
   - package.json
   - package-lock.json
   - purgecss.config.js
   - README.md
+  - requirements.txt
+  - test/
   - vendor
 keep_files:
   - CNAME
@@ -187,7 +170,6 @@ keep_files:
 # Plug-ins
 plugins:
   - jekyll-3rd-party-libraries
-  - jekyll-archives-v2
   - jekyll-cache-bust
   - jekyll-email-protect
   - jekyll-feed
@@ -196,7 +178,6 @@ plugins:
   - jekyll-jupyter-notebook
   - jekyll-link-attributes
   - jekyll-minifier
-  - jekyll-paginate-v2
   - jekyll-regex-replace
   - jekyll/scholar
   - jekyll-sitemap
@@ -232,18 +213,6 @@ jekyll-minifier:
 terser:
   compress:
     drop_console: true
-
-# -----------------------------------------------------------------------------
-# Jekyll Archives
-# -----------------------------------------------------------------------------
-
-jekyll-archives:
-  posts:
-    enabled: []
-    permalinks:
-      year: "/blog/:year/"
-      tags: "/blog/:type/:name/"
-      categories: "/blog/:type/:name/"
 
 # -----------------------------------------------------------------------------
 # Jekyll Scholar
@@ -376,6 +345,10 @@ enable_cookie_consent: false # enables GDPR-compliant cookie consent dialog (htt
 enable_masonry: false # enables automatic project cards arrangement
 enable_math: false # enables math typesetting (uses MathJax)
 enable_tooltips: false # enables automatic tooltip links generated for each section titles on pages and posts
+enable_ui_tooltips: true # hover and keyboard hints for social links and publication actions
+enable_scroll_animations: true # subtle, one-time content reveals; respects reduced motion
+enable_constraint_playground: true # expandable constraint-solving puzzle on the homepage
+enable_news_celebration: true # click-to-celebrate buttons on selected news entries
 enable_darkmode: true # enables switching between light/dark modes
 enable_navbar_social: false # enables displaying social links in the navbar on the about page
 enable_project_categories: false # enables categorization of projects into multiple categories
@@ -392,6 +365,15 @@ enable_video_embedding: false # enables video embedding for bibtex entries. If f
 # Integrity hashes not provided by the libraries were generated using https://www.srihash.org/
 third_party_libraries:
   download: false # if true, download the versions of the libraries specified below and use the downloaded files
+  aos:
+    url:
+      css: "/assets/vendor/aos/{{version}}/aos.min.css"
+      js: "/assets/vendor/aos/{{version}}/aos.min.js"
+    version: "2.3.4"
+  canvas_confetti:
+    url:
+      js: "/assets/vendor/canvas-confetti/{{version}}/confetti.browser.min.js"
+    version: "1.9.4"
   bootstrap-table:
     integrity:
       css: "sha256-uRX+PiRTR4ysKFRCykT8HLuRCub26LgXJZym3Yeom1c="
@@ -529,14 +511,14 @@ third_party_libraries:
     integrity:
       js: "sha256-VCBpdxvrNNxGHNuTdNqK9kPFkev2XY7DYzHdmgaB69Q="
     url:
-      css: "https://cdn.jsdelivr.net/npm/photoswipe@{{version}}/dist/photoswipe.min.css"
-      js: "https://cdn.jsdelivr.net/npm/photoswipe@{{version}}/dist/photoswipe.esm.min.js"
+      css: "/assets/vendor/photoswipe/{{version}}/photoswipe.min.css"
+      js: "/assets/vendor/photoswipe/{{version}}/photoswipe.esm.min.js"
     version: "5.4.4"
   photoswipe-lightbox:
     integrity:
       js: "sha256-uCw4VgT5DMdwgtjhvU9e98nT2mLZXcw/8WkaTrDd3RI="
     url:
-      js: "https://cdn.jsdelivr.net/npm/photoswipe@{{version}}/dist/photoswipe-lightbox.esm.min.js"
+      js: "/assets/vendor/photoswipe/{{version}}/photoswipe-lightbox.esm.min.js"
     version: "5.4.4"
   plotly:
     integrity:

@@ -56,6 +56,22 @@ table.table a {
   }
 }
 
+// Names remain recognizable links without changing title or footer colors.
+.person-link:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 3px;
+}
+
+.post-title .person-link,
+footer.fixed-bottom .person-link,
+footer.sticky-bottom .person-link {
+  color: inherit;
+
+  &:hover {
+    color: var(--global-theme-color);
+  }
+}
+
 blockquote {
   background: var(--global-bg-color);
   border-left: 5px solid var(--global-theme-color);

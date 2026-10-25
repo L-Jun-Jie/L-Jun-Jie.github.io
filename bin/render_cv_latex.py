@@ -14,6 +14,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CV_PATH = ROOT / "_data" / "cv.yml"
+DEFAULT_PEOPLE_PATH = ROOT / "_data" / "people.yml"
+DEFAULT_CONFIG_PATH = ROOT / "_config.yml"
 DEFAULT_TEX_PATH = ROOT / "_cv" / "cv.tex"
 DEFAULT_PDF_PATH = ROOT / "_cv" / "cv.pdf"
 DEFAULT_SITE_PDF_PATH = ROOT / "assets" / "pdf" / "cv.pdf"
@@ -47,7 +49,11 @@ def strip_cjk(value: Any) -> str:
 
 
 def tex_escape(value: Any) -> str:
-    text = strip_cjk(value)
+    return tex_escape_text(strip_cjk(value))
+
+
+def tex_escape_text(text: str) -> str:
+    """Escape a text fragment while preserving spaces around adjacent links."""
     return "".join(LATEX_REPLACEMENTS.get(char, char) for char in text)
 
 
@@ -62,6 +68,54 @@ def href(url: Any, label: Any) -> str:
 
 def href_raw(url: Any, raw_label: str) -> str:
     return rf"\href{{{tex_url(url)}}}{{{raw_label}}}"
+
+
+class PeopleLinks:
+    def __init__(self, people: dict[str, Any], config: dict[str, Any]) -> None:
+        site_root = str(config.get("url") or "").rstrip("/")
+        baseurl = str(config.get("baseurl") or "").strip("/")
+        if baseurl:
+            site_root += f"/{baseurl}"
+
+        self.urls: dict[str, str] = {}
+        for person in people.values():
+            url = str(person.get("url") or "").strip()
+            if not url:
+                continue
+            if url.startswith("/"):
+                url = f"{site_root}/{url.lstrip('/')}"
+            for name in [person.get("name", ""), *as_list(person.get("aliases"))]:
+                normalized = strip_cjk(name).casefold()
+                if normalized:
+                    self.urls[normalized] = url
+
+        names = sorted(self.urls, key=len, reverse=True)
+        self.pattern = (
+            re.compile(r"(?<!\w)(?:" + "|".join(re.escape(name) for name in names) + r")(?!\w)", re.IGNORECASE)
+            if names
+            else None
+        )
+
+    def url(self, name: Any) -> str | None:
+        return self.urls.get(strip_cjk(name).casefold())
+
+    def name(self, value: Any, raw_label: str | None = None) -> str:
+        label = tex_escape(value) if raw_label is None else raw_label
+        url = self.url(value)
+        return href_raw(url, label) if url else label
+
+    def text(self, value: Any) -> str:
+        text = strip_cjk(value)
+        if not self.pattern:
+            return tex_escape(text)
+        parts: list[str] = []
+        offset = 0
+        for match in self.pattern.finditer(text):
+            parts.append(tex_escape_text(text[offset : match.start()]))
+            parts.append(self.name(match.group()))
+            offset = match.end()
+        parts.append(tex_escape_text(text[offset:]))
+        return "".join(parts)
 
 
 def entry_title(value: str) -> str:
@@ -138,7 +192,7 @@ def author_name(author: Any) -> str:
     return str(author).strip()
 
 
-def author_line(authors: list[Any], self_name: str) -> str:
+def author_line(authors: list[Any], self_name: str, people: PeopleLinks) -> str:
     names = [name for name in (author_name(author) for author in authors) if name]
     parts: list[str] = []
     for index, name in enumerate(names):
@@ -152,9 +206,8 @@ def author_line(authors: list[Any], self_name: str) -> str:
 
         escaped_name = tex_escape(name)
         if name == self_name:
-            parts.append(rf"\textbf{{\underline{{{escaped_name}}}}}")
-        else:
-            parts.append(escaped_name)
+            escaped_name = rf"\textbf{{\underline{{{escaped_name}}}}}"
+        parts.append(people.name(name, escaped_name))
     return "".join(parts)
 
 
@@ -185,7 +238,7 @@ def is_research_interest(entry: Any) -> bool:
     return isinstance(entry, dict) and str(entry.get("name", "")).strip().lower() == "research"
 
 
-def education_notes_from_highlights(highlights: list[Any]) -> list[str]:
+def education_notes_from_highlights(highlights: list[Any], people: PeopleLinks) -> list[str]:
     notes: list[str] = []
     for highlight in highlights:
         text = strip_cjk(highlight)
@@ -200,7 +253,7 @@ def education_notes_from_highlights(highlights: list[Any]) -> list[str]:
                 label = label.strip()
                 value = value.strip()
                 if value:
-                    notes.append(rf"\textbf{{{tex_escape(label)}:}} {tex_escape(value)}")
+                    notes.append(rf"\textbf{{{tex_escape(label)}:}} {people.text(value)}")
                 else:
                     notes.append(rf"\textbf{{{tex_escape(label)}:}}")
             else:
@@ -208,7 +261,7 @@ def education_notes_from_highlights(highlights: list[Any]) -> list[str]:
     return notes
 
 
-def render_header(cv: dict[str, Any]) -> list[str]:
+def render_header(cv: dict[str, Any], people: PeopleLinks) -> list[str]:
     contact_parts: list[str] = []
 
     for social in as_list(cv.get("social_networks")):
@@ -237,13 +290,25 @@ def render_header(cv: dict[str, Any]) -> list[str]:
     if cv.get("location"):
         contact_parts.append(rf"\faMapMarker*\enspace {tex_escape(cv['location'])}")
 
-    lines = [
-        r"\makecvtitle",
-        r"\vspace*{-16mm}",
-        r"\begin{center}",
-        r"\renewcommand{\arraystretch}{1.3}",
-        r"\begin{tabular}{c}",
-    ]
+    lines: list[str] = []
+    name_url = people.url(cv.get("name", ""))
+    if name_url:
+        # Link the visible name style, leaving moderncv's PDF metadata as plain text.
+        lines.extend(
+            [
+                r"\let\personnamestyle\namestyle",
+                rf"\renewcommand*{{\namestyle}}[1]{{\personnamestyle{{{href_raw(name_url, '#1')}}}}}",
+            ]
+        )
+    lines.extend(
+        [
+            r"\makecvtitle",
+            r"\vspace*{-16mm}",
+            r"\begin{center}",
+            r"\renewcommand{\arraystretch}{1.3}",
+            r"\begin{tabular}{c}",
+        ]
+    )
 
     if contact_parts:
         profile_contacts = contact_parts[:3]
@@ -265,7 +330,7 @@ def render_header(cv: dict[str, Any]) -> list[str]:
     return lines
 
 
-def render_education(entries: list[dict[str, Any]]) -> list[str]:
+def render_education(entries: list[dict[str, Any]], people: PeopleLinks) -> list[str]:
     lines = section("Education")
     for entry in entries:
         institution = rf"- {tex_escape(entry.get('institution', ''))}"
@@ -286,7 +351,7 @@ def render_education(entries: list[dict[str, Any]]) -> list[str]:
         if entry.get("location"):
             left_lines.append(rf"{{\footnotesize\mbox{{{tex_escape(entry['location'])}}}}}")
 
-        education_notes = education_notes_from_highlights(as_list(entry.get("highlights")))
+        education_notes = education_notes_from_highlights(as_list(entry.get("highlights")), people)
         right_lines = [education_title(school_line)]
         right_lines.extend(rf"{{\small {note}}}" for note in education_notes)
 
@@ -306,7 +371,7 @@ def render_education(entries: list[dict[str, Any]]) -> list[str]:
     return lines
 
 
-def render_publications(entries: list[dict[str, Any]], self_name: str) -> list[str]:
+def render_publications(entries: list[dict[str, Any]], self_name: str, people: PeopleLinks) -> list[str]:
     lines = section("Publications")
     for entry in entries:
         title = tex_escape(entry.get("title") or entry.get("name") or "")
@@ -315,7 +380,7 @@ def render_publications(entries: list[dict[str, Any]], self_name: str) -> list[s
         if entry.get("code"):
             title += f" {href(entry['code'], '[code]')}"
 
-        authors = author_line(as_list(entry.get("authors") or entry.get("author")), self_name)
+        authors = author_line(as_list(entry.get("authors") or entry.get("author")), self_name, people)
         metadata: list[str] = []
         if entry.get("publisher"):
             metadata.append(rf"\emph{{{tex_escape(entry['publisher'])}}}")
@@ -426,7 +491,7 @@ def render_generic(title: str, entries: list[Any]) -> list[str]:
     return lines
 
 
-def render_sections(cv: dict[str, Any]) -> list[str]:
+def render_sections(cv: dict[str, Any], people: PeopleLinks) -> list[str]:
     self_name = str(cv.get("name", "")).strip()
     sections = cv.get("sections") or {}
     interest_entries = as_list(sections.get("Interests"))
@@ -442,9 +507,9 @@ def render_sections(cv: dict[str, Any]) -> list[str]:
             if not rendered_research_interests:
                 lines.extend(render_research_interests(interest_entries))
                 rendered_research_interests = True
-            lines.extend(render_education(entries_list))
+            lines.extend(render_education(entries_list, people))
         elif title == "Publications":
-            lines.extend(render_publications(entries_list, self_name))
+            lines.extend(render_publications(entries_list, self_name, people))
         elif title == "Skills":
             lines.extend(render_skills(entries_list))
         elif title in {"Projects", "Open Source Projects"}:
@@ -461,7 +526,8 @@ def render_sections(cv: dict[str, Any]) -> list[str]:
     return lines
 
 
-def build_tex(cv: dict[str, Any]) -> str:
+def build_tex(cv: dict[str, Any], people: dict[str, Any] | None = None, config: dict[str, Any] | None = None) -> str:
+    people_links = PeopleLinks(people or {}, config or {})
     first_name, last_name = split_name(str(cv.get("name", "")))
     lines = [
         r"\documentclass[11pt,a4paper,roman]{moderncv}",
@@ -523,8 +589,8 @@ def build_tex(cv: dict[str, Any]) -> str:
         r"\begin{document}",
     ]
 
-    lines.extend(render_header(cv))
-    lines.extend(render_sections(cv))
+    lines.extend(render_header(cv, people_links))
+    lines.extend(render_sections(cv, people_links))
     lines.append(r"\end{document}")
     return "\n".join(lines) + "\n"
 
@@ -603,6 +669,8 @@ def render_pdf_preview(pdf_path: Path, preview_path: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Render _data/cv.yml to moderncv LaTeX and PDF.")
     parser.add_argument("--cv", type=Path, default=DEFAULT_CV_PATH, help="Path to the CV YAML file.")
+    parser.add_argument("--people", type=Path, default=DEFAULT_PEOPLE_PATH, help="Path to the shared people registry.")
+    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH, help="Site configuration for absolute PDF links.")
     parser.add_argument("--tex", type=Path, default=DEFAULT_TEX_PATH, help="Output LaTeX path.")
     parser.add_argument("--pdf", type=Path, default=DEFAULT_PDF_PATH, help="Output PDF path.")
     parser.add_argument("--site-pdf", type=Path, default=DEFAULT_SITE_PDF_PATH, help="PDF path used by the website.")
@@ -619,9 +687,13 @@ def main() -> None:
         data = yaml.safe_load(file)
 
     cv = data.get("cv", data)
+    with args.people.open("r", encoding="utf-8") as file:
+        people = yaml.safe_load(file) or {}
+    with args.config.open("r", encoding="utf-8") as file:
+        config = yaml.safe_load(file) or {}
 
     args.tex.parent.mkdir(parents=True, exist_ok=True)
-    args.tex.write_text(build_tex(cv), encoding="utf-8")
+    args.tex.write_text(build_tex(cv, people, config), encoding="utf-8")
     print(f"wrote {args.tex}")
 
     if args.no_pdf:

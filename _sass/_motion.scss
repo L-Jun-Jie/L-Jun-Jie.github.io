@@ -1,0 +1,18 @@
+// Keep content reveals small and independent of card/button hover transforms.
+.content-reveal[data-aos="fade-up"] {
+  transform: translate3d(0, 8px, 0);
+}
+
+.content-reveal[data-aos].aos-animate,
+.content-reveal[data-aos]:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .content-reveal[data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

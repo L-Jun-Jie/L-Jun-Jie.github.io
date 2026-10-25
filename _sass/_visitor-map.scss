@@ -1,0 +1,80 @@
+.visitor-map {
+  max-width: 400px;
+  margin: 2.5rem auto 1rem;
+  text-align: center;
+
+  h2 {
+    margin: 0 0 0.9rem;
+    color: var(--global-text-color-light);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+  }
+
+  .visitor-map-frame {
+    position: relative;
+    aspect-ratio: 400 / 220;
+    background: var(--global-bg-color);
+    isolation: isolate;
+  }
+
+  .visitor-map-image-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+
+  .visitor-map-status {
+    position: absolute;
+    inset: 0;
+    display: none;
+    place-items: center;
+    padding: 1rem;
+    margin: 0;
+    color: var(--global-text-color-light);
+    font-size: 0.75rem;
+    pointer-events: none;
+  }
+
+  &[data-state="loading"] .visitor-map-status,
+  &[data-state="unavailable"] .visitor-map-status {
+    display: grid;
+  }
+
+  &[data-state="unavailable"] img {
+    visibility: hidden;
+  }
+
+  .visitor-map-footer {
+    margin-top: 0.75rem;
+    font-size: 0.65rem;
+
+    a {
+      color: var(--global-text-color-light);
+
+      &:hover,
+      &:focus-visible {
+        color: var(--global-theme-color);
+      }
+    }
+
+    i {
+      margin-left: 0.2rem;
+      font-size: 0.55rem;
+    }
+  }
+}
+
+html[data-theme="dark"] .visitor-map img {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+  opacity: 0.88;
+}

@@ -55,6 +55,10 @@
 
 <!-- Styles -->
 
+{% if site.enable_scroll_animations %}
+  <link rel="stylesheet" href="{{ site.third_party_libraries.aos.url.css | relative_url }}">
+{% endif %}
+
 {% if page.pseudocode %}
   <!-- pseudocode -->
   <link
@@ -161,7 +165,7 @@
     <link
       defer
       rel="stylesheet"
-      href="{{ site.third_party_libraries.photoswipe.url.css }}"
+      href="{{ site.third_party_libraries.photoswipe.url.css | relative_url }}"
       crossorigin="anonymous"
     >
   {% endif %}

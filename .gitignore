@@ -11,7 +11,7 @@ _site
 assets/libs/
 Gemfile.lock
 node_modules/
-vendor
+/vendor/
 about_me.md
 __pycache__/
 *.py[cod]

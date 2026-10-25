@@ -17,6 +17,7 @@
 
   <!-- Body -->
   <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
+    {% capture body_contents %}
     <!-- Header -->
     {% include header.liquid %}
 
@@ -52,5 +53,7 @@
 
     <!-- JavaScripts -->
     {% include scripts.liquid %}
+    {% endcapture %}
+    {{ body_contents | link_people }}
   </body>
 </html>

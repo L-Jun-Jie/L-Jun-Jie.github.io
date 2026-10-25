@@ -25,13 +25,16 @@
 @use "blog";
 @use "publications";
 @use "components";
+@use "visitor-map";
+@use "interaction-polish";
+@use "motion";
+@use "constraint-playground";
+@use "news-celebration";
 @use "utilities";
 
 // Other specialized styles
-@use "distill";
 @use "cv";
 @use "tabs";
-@use "teachings";
 @use "typograms";
 @use "font-awesome/fontawesome";
 @use "font-awesome/brands";

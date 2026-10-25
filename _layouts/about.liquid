@@ -129,6 +129,10 @@ layout: default
       </section>
     {% endif %}
 
+    {% if site.enable_constraint_playground %}
+      {% include constraint_playground.liquid %}
+    {% endif %}
+
     <!-- Social -->
     {% if page.social %}
       <div class="social">
@@ -137,6 +141,8 @@ layout: default
         <div class="contact-note">{{ site.contact_note }}</div>
       </div>
     {% endif %}
+
+    {% include visitor_map.liquid %}
 
     {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
       {% include newsletter.liquid center=true %}

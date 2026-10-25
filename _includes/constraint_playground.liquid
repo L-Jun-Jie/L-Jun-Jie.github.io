@@ -1,0 +1,51 @@
+<details id="constraint-playground" class="constraint-playground home-section" data-constraint-playground data-no-person-links>
+  <summary>
+    <span class="constraint-playground__title">Constraint Playground</span>
+    <span class="constraint-playground__invitation" aria-hidden="true">Play <span class="constraint-playground__chevron">↗</span></span>
+  </summary>
+  <div class="constraint-playground__content">
+    <p class="constraint-playground__intro">A tiny taste of constraint solving. Can you leave exactly one solution?</p>
+    <p class="constraint-playground__fallback" data-playground-fallback>
+      Try it on paper: let x and y be integers from 0 to 5. The constraints <code>x + y = 5</code>, <code>x &gt; y</code>, and
+      <code>x ≤ 3</code> leave just one solution: <strong>(3, 2)</strong>. Enable JavaScript to explore the board interactively.
+    </p>
+    <div class="constraint-playground__interactive" data-playground-controls hidden>
+      <div class="constraint-playground__layout">
+        <div class="constraint-playground__rules">
+          <fieldset>
+            <legend>Choose your constraints</legend>
+            <label><input type="checkbox" data-constraint="sum" checked> <span>x + y = 5</span></label>
+            <label><input type="checkbox" data-constraint="greater" checked> <span>x &gt; y</span></label>
+            <label><input type="checkbox" data-constraint="cap"> <span>x ≤ 3</span></label>
+            <label><input type="checkbox" data-constraint="floor"> <span>y ≥ 3</span></label>
+          </fieldset>
+          <div class="constraint-playground__result" role="status" aria-live="polite" aria-atomic="true">
+            <strong data-solver-status></strong>
+            <p data-solver-explanation></p>
+          </div>
+          <div class="constraint-playground__actions">
+            <button type="button" data-find-solution>Find a solution</button>
+            <button type="button" class="constraint-playground__reset" data-reset-playground>Reset</button>
+          </div>
+        </div>
+        <figure class="constraint-playground__figure">
+          <div class="constraint-playground__axis-y" aria-hidden="true">y ↑</div>
+          <div
+            class="constraint-playground__board"
+            data-constraint-board
+            role="group"
+            aria-label="Assignments of x and y from 0 to 5"
+            aria-describedby="constraint-board-help"
+          ></div>
+          <div class="constraint-playground__axis-x" aria-hidden="true">x →</div>
+          <figcaption id="constraint-board-help">
+            <span class="constraint-playground__legend-dot" aria-hidden="true">●</span> A filled dot satisfies every checked constraint. Select a
+            point; use arrow keys to move.
+          </figcaption>
+        </figure>
+      </div>
+      <p class="constraint-playground__selection" data-selection-feedback role="status" aria-live="polite" aria-atomic="true"></p>
+      <p class="constraint-playground__note">36 possible assignments. Change a constraint and watch the solution space.</p>
+    </div>
+  </div>
+</details>

@@ -6,7 +6,7 @@ cv:
   image: ""
   summary: >
     Ph.D. student at Hunan University (advisor: Prof. Yufeng Zhang), with an M.Sc. from Jilin University (advisor: Associate Prof. Yong Lai).
-    Research interests include constraint solving, Satisfiability Modulo Theories, and formal methods.
+    My research focuses on constraint solving and program analysis.
 
   social_networks:
     - network: GitHub
@@ -30,7 +30,7 @@ cv:
         end_date: present
         highlights:
           - "Advisor: Prof. Yufeng Zhang"
-          - "Research focus: Satisfiability Modulo Theories, Program Analysis"
+          - "Research focus: Constraint Solving, Program Analysis"
 
       - institution: Jilin University
         location: Changchun, Jilin, China
@@ -108,7 +108,7 @@ cv:
     Interests:
       - name: Research
         icon: fa-solid fa-microscope
-        keywords: "Satisfiability Modulo Theories, Constraint Sampling, Formal Methods, Program Analysis"
+        keywords: "Constraint Solving, Program Analysis"
 
       - name: Hobbies
         icon: fa-solid fa-heart

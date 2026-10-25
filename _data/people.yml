@@ -1,0 +1,26 @@
+# Person IDs are stable; update names and destinations here for the whole site.
+# Use aliases for alternative spellings that should share the same link.
+junjie_li:
+  name: Junjie Li
+  url: /
+  aliases:
+    - 李浚杰
+    - Junjie Li (李浚杰)
+
+yufeng_zhang:
+  name: Yufeng Zhang
+  url: https://csee.hnu.edu.cn/people/zhangyufeng
+  aliases:
+    - 张羽丰
+
+yong_lai:
+  name: Yong Lai
+  url: https://ccst.jlu.edu.cn/info/1193/17188.htm
+  aliases:
+    - 赖永
+
+chuan_luo:
+  name: Chuan Luo
+  url: https://chuanluocs.github.io/
+  aliases:
+    - 罗川

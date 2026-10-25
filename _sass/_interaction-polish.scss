@@ -1,0 +1,143 @@
+/*******************************************************************************
+ * Small interaction details shared by the personal site's content pages
+ ******************************************************************************/
+
+.publications .links a.btn,
+.project-card-links a,
+a.btncv {
+  border-radius: 0.3rem;
+  box-shadow: none;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 160ms ease;
+
+  &:hover {
+    text-decoration: none;
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 3px;
+    box-shadow: none;
+  }
+}
+
+.profile-social-icons a:focus-visible,
+.post-title a[aria-label="Preview CV PDF"]:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+}
+
+// Keep transforms on the controls, separate from AOS's section/card wrappers.
+@media (hover: hover) and (pointer: fine) {
+  .publications .links a.btn:hover,
+  .project-card-links a:hover,
+  a.btncv:hover {
+    transform: translateY(-1px);
+  }
+
+  .publications .links a.btn:active,
+  .project-card-links a:active,
+  a.btncv:active {
+    transform: translateY(0);
+  }
+}
+
+.publications ol.bibliography li {
+  .publication-preview {
+    display: block;
+    border-radius: 0.4rem;
+    cursor: zoom-in;
+
+    &:focus-visible {
+      outline: 2px solid var(--global-theme-color);
+      outline-offset: 4px;
+    }
+
+    &:hover .preview,
+    &:focus-visible .preview {
+      border-color: var(--global-theme-color);
+    }
+  }
+
+  .preview {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--global-divider-color);
+    background-color: var(--global-card-bg-color);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08) !important;
+    transition: border-color 160ms ease;
+  }
+}
+
+@media (max-width: 575px) {
+  .publications ol.bibliography li .abbr {
+    display: block;
+    margin-bottom: 0.75rem;
+
+    .badge,
+    .pswp-gallery {
+      max-width: 96px;
+    }
+  }
+}
+
+.ui-tooltip {
+  pointer-events: none;
+
+  .tooltip-inner {
+    max-width: 240px;
+    padding: 0.4rem 0.65rem;
+    color: var(--global-bg-color);
+    background-color: var(--global-text-color);
+    border-radius: 0.35rem;
+    font-size: 0.76rem;
+    line-height: 1.4;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.12);
+  }
+
+  &.bs-tooltip-top .arrow::before,
+  &.bs-tooltip-auto[x-placement^="top"] .arrow::before {
+    border-top-color: var(--global-text-color);
+  }
+
+  &.bs-tooltip-right .arrow::before,
+  &.bs-tooltip-auto[x-placement^="right"] .arrow::before {
+    border-right-color: var(--global-text-color);
+  }
+
+  &.bs-tooltip-bottom .arrow::before,
+  &.bs-tooltip-auto[x-placement^="bottom"] .arrow::before {
+    border-bottom-color: var(--global-text-color);
+  }
+
+  &.bs-tooltip-left .arrow::before,
+  &.bs-tooltip-auto[x-placement^="left"] .arrow::before {
+    border-left-color: var(--global-text-color);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .publications .links a.btn,
+  .project-card-links a,
+  .project-card-links .project-link-arrow,
+  a.btncv,
+  .publications ol.bibliography li .preview,
+  .publications ol.bibliography li .hidden,
+  .publications ol.bibliography li .hidden.open,
+  .ui-tooltip.fade {
+    transition: none;
+  }
+
+  .publications .links a.btn:hover,
+  .project-card-links a:hover,
+  .project-card-links a:hover .project-link-arrow,
+  a.btncv:hover {
+    transform: none;
+  }
+}
