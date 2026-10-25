@@ -1,1 +1,1 @@
-$(document).ready(function(){medium_zoom=mediumZoom("[data-zoomable]",{background:getComputedStyle(document.documentElement).getPropertyValue("--global-bg-color")+"ee"})});
+$(document).ready(function(){const e=Array.from(document.querySelectorAll("[data-zoomable]")).filter(e=>!e.closest(".pswp-gallery"));medium_zoom=mediumZoom(e,{background:getComputedStyle(document.documentElement).getPropertyValue("--global-bg-color")+"ee"})});

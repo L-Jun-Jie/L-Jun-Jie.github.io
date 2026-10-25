@@ -25,7 +25,7 @@ ninja.data = [{
           },
         },{id: "nav-cv",
           title: "CV",
-          description: "Curriculum vitae of Junjie Li, Ph.D. student at Hunan University working on formal methods and software engineering.",
+          description: "Curriculum vitae of Junjie Li, Ph.D. student at Hunan University working on constraint solving and program analysis.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/cv/";
