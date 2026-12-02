@@ -11,14 +11,14 @@ ninja.data = [{
     },
   },{id: "nav-publications",
           title: "Publications",
-          description: "Publications by Junjie Li on satisfiability modulo theories, constraint solving, and software verification.",
+          description: "",
           section: "Navigation",
           handler: () => {
             window.location.href = "/publications/";
           },
         },{id: "nav-projects",
           title: "Projects",
-          description: "Research software by Junjie Li for constraint solving, formal methods, and diverse solution sampling.",
+          description: "",
           section: "Navigation",
           handler: () => {
             window.location.href = "/projects/";
@@ -38,6 +38,9 @@ ninja.data = [{
           description: "",
           section: "News",},{id: "news-excited-to-share-that-i-have-been-admitted-as-a-ph-d-student-at-hunan-university-starting-september-2026-advised-by-prof-yufeng-zhang-looking-forward-to-the-next-chapter",
           title: 'Excited to share that I have been admitted as a Ph.D. student at...',
+          description: "",
+          section: "News",},{id: "news-new-preprint-on-arxiv-rellens-relational-reasoning-for-floating-point-constraint-solving-joint-work-with-yufeng-zhang-kenli-li-zhenbang-chen-and-ji-wang",
+          title: 'New preprint on arXiv: RelLens: Relational Reasoning for Floating-Point Constraint Solving — joint...',
           description: "",
           section: "News",},{id: "projects-bddsampler",
           title: 'BDDSampler',
