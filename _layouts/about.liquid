@@ -129,6 +129,18 @@ layout: default
       </section>
     {% endif %}
 
+    <!-- Preprints -->
+    {% if page.selected_papers %}
+      <section class="home-section home-publications">
+        <div class="home-section-header">
+          <h2>
+            <a href="{{ '/publications/' | relative_url }}">Preprints</a>
+          </h2>
+        </div>
+        {% include preprints.liquid %}
+      </section>
+    {% endif %}
+
     {% if site.enable_constraint_playground %}
       {% include constraint_playground.liquid %}
     {% endif %}

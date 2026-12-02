@@ -2,7 +2,6 @@
 layout: page
 permalink: /publications/
 title: Publications
-description: Publications by Junjie Li on satisfiability modulo theories, constraint solving, and software verification.
 nav: true
 nav_order: 2
 images:
@@ -11,8 +10,18 @@ images:
 
 <!-- _pages/publications.md -->
 
-<div class="publications">
+<h2>Publications</h2>
 
-{% bibliography %}
+<div class="publications" data-no-person-links>
+
+{% bibliography --group_by none --query @*[keywords!~preprint] %}
+
+</div>
+
+<h2>Preprints</h2>
+
+<div class="publications" data-no-person-links>
+
+{% bibliography --group_by none --query @*[keywords~=preprint] %}
 
 </div>

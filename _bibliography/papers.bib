@@ -16,3 +16,16 @@
   note      = {The author list has been sorted alphabetically by last name.},
   selected  = {true}
 }
+
+@article{li2026rellens,
+  author   = {Li, Junjie and Zhang, Yufeng and Li, Kenli and Chen, Zhenbang and Wang, Ji},
+  title    = {{RelLens: Relational Reasoning for Floating-Point Constraint Solving}},
+  journal  = {arXiv preprint arXiv:2612.01505},
+  year     = {2026},
+  month    = {dec},
+  abstract = {Floating-point constraint solving is challenging due to the complex semantics of floating-point arithmetic and nonlinear computations. Constraint programming (CP) provides a sound and complete approach to floating-point constraint solving. However, conventional floating-point CP primarily relies on interval representations, which fail to capture relations among variables. This limitation may compromise the solving efficiency. We present RelLens, a floating-point constraint solver that extends interval-based CP with relational reasoning. To support this reasoning, we develop rounding-aware Taylor models for arithmetic expressions in floating-point constraints. Each Taylor model consists of a polynomial part and an interval remainder. The former captures dependencies among the original variables, while the latter bounds higher-order terms and accumulated rounding errors. Building on these models, RelLens strengthens floating-point constraint solving in three ways. First, Taylor model-based contraction strengthens domain contraction within individual constraints beyond interval propagation. Second, joint conflict detection detects conflicts across constraints by checking the satisfiability of joint linear relaxations derived from these models. Third, Taylor model-guided search exploits the retained relational information to guide variable selection and branch ordering. Finally, we show that integrating these techniques yields a floating-point CP solver that is both sound and complete. We conduct extensive experiments comparing RelLens with five complete and six incomplete floating-point solvers on SMT-LIB and program-derived benchmarks. Compared with the state-of-the-art (SOTA) complete baselines, RelLens solves the most instances on both benchmark sets, solving all 40,651 SMT-LIB instances and 1,637 of the 1,678 program-derived instances. It further achieves PAR-2 reductions of 98.6\% and 44.9\%, respectively. On the common satisfiable subsets supported by all incomplete solvers, RelLens solves the most instances, finding models for all 240 SMT-LIB instances and all 834 program-derived instances. It further achieves PAR-2 reductions of 99.0\% and 98.6\%, respectively, relative to the corresponding SOTA incomplete baselines. An ablation study further demonstrates the effectiveness of the key components.},
+  keywords = {preprint},
+  arxiv    = {2612.01505},
+  pdf      = {rellens26.pdf},
+  selected = {true}
+}

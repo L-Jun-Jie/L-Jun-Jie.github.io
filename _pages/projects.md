@@ -1,14 +1,11 @@
 ---
 layout: page
 title: Projects
-description: Research software by Junjie Li for constraint solving, formal methods, and diverse solution sampling.
 permalink: /projects/
 nav: true
 nav_order: 3
 page_class: projects-page
 ---
-
-<p class="projects-intro">Research software for constraint solving, formal methods, and diverse solution sampling.</p>
 
 <div class="project-grid">
   {% assign sorted_projects = site.projects | sort: "importance" %}
@@ -23,17 +20,6 @@ page_class: projects-page
 
       <div class="project-card-content">
         <h2>{{ project.title }}</h2>
-        {% if project.description %}
-          <p>{{ project.description }}</p>
-        {% endif %}
-
-        {% if project.topics %}
-          <ul class="project-topics" aria-label="Technologies">
-            {% for topic in project.topics %}
-              <li>{{ topic }}</li>
-            {% endfor %}
-          </ul>
-        {% endif %}
       </div>
 
       <div class="project-card-links">
