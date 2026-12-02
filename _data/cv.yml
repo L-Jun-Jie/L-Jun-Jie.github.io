@@ -63,6 +63,17 @@ cv:
         code: https://github.com/laigroup/HighDiv
         note: "The author list has been sorted alphabetically by last name."
 
+      - title: "RelLens: Relational Reasoning for Floating-Point Constraint Solving"
+        authors:
+          - Junjie Li
+          - Yufeng Zhang
+          - Kenli Li
+          - Zhenbang Chen
+          - Ji Wang
+        publisher: "arXiv preprint arXiv:2612.01505"
+        releaseDate: 2026
+        url: https://arxiv.org/abs/2612.01505
+
     Projects:
       - name: HighDiv
         url: https://github.com/laigroup/HighDiv
