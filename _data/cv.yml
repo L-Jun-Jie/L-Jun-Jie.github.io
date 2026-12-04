@@ -4,9 +4,6 @@ cv:
   email: junjieli2026@gmail.com
   location: Changsha, Hunan, China
   image: ""
-  summary: >
-    Ph.D. student at Hunan University (advisor: Prof. Yufeng Zhang), with an M.Sc. from Jilin University (advisor: Associate Prof. Yong Lai).
-    My research focuses on constraint solving and program analysis.
 
   social_networks:
     - network: GitHub
@@ -80,41 +77,12 @@ cv:
         start_date: 2023
         end_date: present
         summary: "An SMT(LIA) sampler for high-diversity solutions."
-        highlights:
-          - "Integrates CDCL(T) with local search for high-diversity SMT(LIA) sampling."
-          - "Introduces a boundary-aware move operator to balance scalability and randomness."
 
       - name: BDDSampler
         url: https://github.com/L-Jun-Jie/BDDSampler
         start_date: 2023
         end_date: present
         summary: "A C++ command-line tool for uniform sampling of satisfying assignments from bit-vector constraints using BDDs."
-        highlights:
-          - "Parses bit-vector constraints from JSON and represents their satisfying assignments with BDDs."
-          - "Uses exact model counting to sample satisfying assignments uniformly."
-
-    Skills:
-      - name: Formal Methods & Verification
-        level: Advanced
-        icon: fa-solid fa-check-double
-        keywords: "Satisfiability Modulo Theories, Program Verification"
-
-      - name: Programming Languages
-        level: Proficient
-        icon: fa-solid fa-code
-        keywords: "Python, C++"
-
-      - name: Tools & Frameworks
-        level: Proficient
-        icon: fa-solid fa-wrench
-        keywords: "Z3, Bitwuzla, KLEE"
-
-    Languages:
-      - name: Chinese (Mandarin)
-        summary: "Native speaker"
-
-      - name: English
-        summary: "College English Test Band 6 (CET-6)"
 
     Interests:
       - name: Research

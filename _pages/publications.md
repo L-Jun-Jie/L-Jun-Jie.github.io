@@ -10,8 +10,6 @@ images:
 
 <!-- _pages/publications.md -->
 
-<h2>Publications</h2>
-
 <div class="publications" data-no-person-links>
 
 {% bibliography --group_by none --query @*[keywords!~preprint] %}
