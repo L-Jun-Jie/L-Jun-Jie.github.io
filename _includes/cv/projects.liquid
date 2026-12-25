@@ -5,27 +5,99 @@
 <ul class="card-text font-weight-light list-group list-group-flush">
   {% for entry in entries %}
     <li class="list-group-item">
-      {% if entry.url %}
-        <h6 class="title font-weight-bold">
-          <a href="{{ entry.url }}" target="_blank">{{ entry.name }}</a>
-        </h6>
+      {% capture start_date %}
+        {% if entry.start_date %}{{ entry.start_date }}{% elsif entry.startDate %}{{ entry.startDate }}{% endif %}
+      {% endcapture %}
+      {% capture end_date %}
+        {% if entry.end_date %}{{ entry.end_date }}{% elsif entry.endDate %}{{ entry.endDate }}{% endif %}
+      {% endcapture %}
+      {% assign startDate = start_date | strip %}
+      {% assign endDate = end_date | strip %}
+      {% if endDate == 'present' %}
+        {% assign endDate = 'Present' %}
+      {% endif %}
+      {% if startDate != '' and endDate != '' %}
+        {% assign proj_date = startDate | append: ' - ' | append: endDate %}
+      {% elsif startDate != '' %}
+        {% assign proj_date = startDate %}
       {% else %}
-        <h6 class="title font-weight-bold">{{ entry.name }}</h6>
+        {% assign proj_date = '' %}
       {% endif %}
 
-      {% if entry.summary %}
-        <p>{{ entry.summary | markdownify | remove: '<p>' | remove: '</p>' }}</p>
-      {% endif %}
+      <div class="row">
+        {% if proj_date != '' %}
+          <div class="col-xs-2 col-sm-2 col-md-2 text-center">
+            <table class="table-cv">
+              <tbody>
+                <tr>
+                  <td>
+                    <span class="badge cv-year-badge align-middle">{{ proj_date }}</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="col-xs-10 col-sm-10 col-md-10 mt-2 mt-md-0">
+            {% if entry.url %}
+              <h6 class="title font-weight-bold ml-1 ml-md-4">
+                <a href="{{ entry.url }}" target="_blank" rel="noopener noreferrer">{{ entry.name }}</a>
+              </h6>
+            {% else %}
+              <h6 class="title font-weight-bold ml-1 ml-md-4">{{ entry.name }}</h6>
+            {% endif %}
 
-      {% if entry.highlights %}
-        <ul class="items">
-          {% for item in entry.highlights %}
-            <li>
-              <span class="item">{{ item | markdownify | remove: '<p>' | remove: '</p>' }}</span>
-            </li>
-          {% endfor %}
-        </ul>
-      {% endif %}
+            {% if entry.summary %}
+              <p class="ml-1 ml-md-4 mb-1">{{ entry.summary | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+            {% endif %}
+
+            {% if entry.url %}
+              <div class="links ml-1 ml-md-4 mt-2">
+                <a href="{{ entry.url }}" class="btncv" role="button" target="_blank" rel="noopener noreferrer">Code</a>
+              </div>
+            {% endif %}
+
+            {% if entry.highlights %}
+              <ul class="items ml-1 ml-md-4 mt-2">
+                {% for item in entry.highlights %}
+                  <li>
+                    <span class="item">{{ item | markdownify | remove: '<p>' | remove: '</p>' }}</span>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        {% else %}
+          <div class="col-xs-12 col-sm-12 col-md-12">
+            {% if entry.url %}
+              <h6 class="title font-weight-bold">
+                <a href="{{ entry.url }}" target="_blank" rel="noopener noreferrer">{{ entry.name }}</a>
+              </h6>
+            {% else %}
+              <h6 class="title font-weight-bold">{{ entry.name }}</h6>
+            {% endif %}
+
+            {% if entry.summary %}
+              <p class="mb-1">{{ entry.summary | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+            {% endif %}
+
+            {% if entry.url %}
+              <div class="links mt-2">
+                <a href="{{ entry.url }}" class="btncv" role="button" target="_blank" rel="noopener noreferrer">Code</a>
+              </div>
+            {% endif %}
+
+            {% if entry.highlights %}
+              <ul class="items mt-2">
+                {% for item in entry.highlights %}
+                  <li>
+                    <span class="item">{{ item | markdownify | remove: '<p>' | remove: '</p>' }}</span>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
     </li>
   {% endfor %}
 </ul>

@@ -1,0 +1,29 @@
+- period: "2026.09 – Present"
+  current: true
+  institution: Hunan University
+  institution_url: https://www.hnu.edu.cn/
+  role: Ph.D. Student in Computer Science
+  location: Changsha, Hunan, China
+  advisor: Prof. Yufeng Zhang
+  topics:
+    - Constraint Solving
+    - Program Analysis
+
+- period: "2023 – 2026"
+  current: false
+  institution: Jilin University
+  institution_url: https://www.jlu.edu.cn/
+  role: M.Sc. in Software Engineering
+  location: Changchun, Jilin, China
+  advisor: Associate Prof. Yong Lai
+  topics:
+    - Satisfiability Modulo Theories
+
+- period: "2018 – 2022"
+  current: false
+  institution: Shandong University of Technology
+  institution_url: https://www.sdut.edu.cn/
+  role: B.Eng. in Software Engineering
+  location: Zibo, Shandong, China
+  topics:
+    - Software Engineering

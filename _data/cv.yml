@@ -38,7 +38,7 @@ cv:
         end_date: 2026
         highlights:
           - "Advisor: Associate Prof. Yong Lai"
-          - "Research focus: Satisfiability Modulo Theories and Sampling"
+          - "Research focus: Satisfiability Modulo Theories"
 
       - institution: Shandong University of Technology
         location: Zibo, Shandong, China
@@ -55,6 +55,7 @@ cv:
           - Junjie Li
           - Chuan Luo
         publisher: "Tools and Algorithms for the Construction and Analysis of Systems (TACAS 2026)"
+        ccf: B
         releaseDate: 2026
         url: https://doi.org/10.1007/978-3-032-22752-2_10
         code: https://github.com/laigroup/HighDiv

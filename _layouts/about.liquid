@@ -23,6 +23,13 @@ layout: default
 
       <div class="about-intro-content">
         {{ content }}
+        {% if page.research_interests and page.research_interests.size > 0 %}
+          <ul class="about-research-tags" aria-label="Research interests">
+            {% for topic in page.research_interests %}
+              <li>{{ topic }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
       </div>
 
       {% if page.profile %}
@@ -30,10 +37,9 @@ layout: default
           {% if page.profile.image %}
             {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
             {% if page.profile.image_circular %}
-              {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
+              {% assign profile_image_class = 'img-fluid rounded-circle profile-portrait' %}
             {% else %}
-              {% assign profile_image_class = 'img-fluid z-depth-1
-        rounded' %}
+              {% assign profile_image_class = 'img-fluid rounded profile-portrait' %}
             {% endif %}
             {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
         30vw, 95vw{% endcapture %}
@@ -85,6 +91,28 @@ layout: default
                 <i class="ai ai-orcid"></i>
               </a>
             {% endif %}
+            {% if site.data.socials.dblp_url %}
+              <a
+                href="{{ site.data.socials.dblp_url }}"
+                aria-label="DBLP"
+                title="DBLP"
+                data-toggle="tooltip"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="si si-dblp"></i>
+              </a>
+            {% endif %}
+            <a
+              href="{{ '/assets/pdf/cv.pdf' | relative_url }}"
+              aria-label="Curriculum Vitae (PDF)"
+              title="Curriculum Vitae (PDF)"
+              data-toggle="tooltip"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fa-regular fa-file-lines"></i>
+            </a>
           </div>
           {% if page.profile.more_info %}
             <div class="more-info">{{ page.profile.more_info }}</div>
@@ -100,6 +128,7 @@ layout: default
           <h2>
             <a href="{{ '/news/' | relative_url }}">News</a>
           </h2>
+          <a class="home-section-link" href="{{ '/news/' | relative_url }}"> All news <span aria-hidden="true">&rarr;</span> </a>
         </div>
         {% include news.liquid limit=true %}
       </section>
@@ -124,6 +153,7 @@ layout: default
           <h2>
             <a href="{{ '/publications/' | relative_url }}">Selected Publications</a>
           </h2>
+          <a class="home-section-link" href="{{ '/publications/' | relative_url }}"> All publications <span aria-hidden="true">&rarr;</span> </a>
         </div>
         {% include selected_papers.liquid %}
       </section>
@@ -141,16 +171,48 @@ layout: default
       </section>
     {% endif %}
 
+    <!-- Open-source tools / projects -->
+    {% if page.selected_projects and site.projects.size > 0 %}
+      <section class="home-section home-projects">
+        <div class="home-section-header">
+          <h2>
+            <a href="{{ '/projects/' | relative_url }}">Open-Source Tools</a>
+          </h2>
+          <a class="home-section-link" href="{{ '/projects/' | relative_url }}"> All projects <span aria-hidden="true">&rarr;</span> </a>
+        </div>
+        {% include projects_grid.liquid heading_level="h3" %}
+      </section>
+    {% endif %}
+
     {% if site.enable_constraint_playground %}
       {% include constraint_playground.liquid %}
     {% endif %}
 
-    <!-- Social -->
+    <!-- Contact -->
     {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% social_links %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
+      <div class="home-contact">
+        {% if site.contact_note %}
+          <p class="home-contact-note">{{ site.contact_note | strip }}</p>
+        {% endif %}
+        {% if site.data.socials.email %}
+          <div class="home-contact-actions">
+            <a class="home-contact-email" href="mailto:{{ site.data.socials.email }}">
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              <span>{{ site.data.socials.email }}</span>
+            </a>
+            <button
+              type="button"
+              class="home-contact-copy"
+              data-copy-email="{{ site.data.socials.email }}"
+              aria-label="Copy email address"
+              title="Copy email address"
+              data-toggle="tooltip"
+            >
+              <i class="fa-solid fa-clipboard" aria-hidden="true"></i>
+              <span class="home-contact-copy-label">Copy</span>
+            </button>
+          </div>
+        {% endif %}
       </div>
     {% endif %}
 

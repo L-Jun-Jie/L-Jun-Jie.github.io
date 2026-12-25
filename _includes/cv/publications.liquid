@@ -23,11 +23,11 @@
                   {{ ', ' }}
                 {%- endif -%}
               {%- endunless -%}
-              {% if author_name == self_name %}
-                <strong><u>{{ author_name }}</u></strong>
-              {% else %}
-                {{ author_name }}
-              {% endif %}
+              {%- if author_name == self_name -%}
+                <strong><u>{{- author_name -}}</u></strong>
+              {%- else -%}
+                {{- author_name -}}
+              {%- endif -%}
             {%- endfor -%}
           {% elsif entry.author %}
             {{ entry.author }}
@@ -41,7 +41,7 @@
               <tbody>
                 <tr>
                   <td>
-                    <span class="badge font-weight-bold danger-color-dark text-uppercase align-middle" style="min-width: 75px">
+                    <span class="badge cv-year-badge align-middle">
                       {{- pub_date | split: '-' | slice: 0, 1 | join: '' -}}
                     </span>
                   </td>
@@ -65,6 +65,9 @@
             {% if entry.publisher %}
               <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem">
                 <em>{{ entry.publisher }}</em>
+                {% if entry.ccf %}
+                  {% include ccf_badge.liquid ccf=entry.ccf %}
+                {% endif %}
               </h6>
             {% endif %}
 
@@ -104,6 +107,9 @@
             {% if entry.publisher %}
               <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem">
                 <em>{{ entry.publisher }}</em>
+                {% if entry.ccf %}
+                  {% include ccf_badge.liquid ccf=entry.ccf %}
+                {% endif %}
               </h6>
             {% endif %}
 

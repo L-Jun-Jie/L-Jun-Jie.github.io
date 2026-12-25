@@ -19,7 +19,7 @@ icon: favicon.svg # the emoji used as the favicon (alternatively, provide image 
 
 url: https://L-Jun-Jie.github.io # the base hostname & protocol for your site
 baseurl: "" # the subpath of your site, e.g. /blog/. Leave blank for root
-last_updated: false # set to true if you want to display last updated in the footer
+last_updated: true # set to true if you want to display last updated in the footer
 impressum_path: # set to path to include impressum link in the footer, use the same path as permalink in a page, helps to conform with EU GDPR
 back_to_top: true # set to false to disable the back to top button
 
@@ -34,7 +34,7 @@ back_to_top: true # set to false to disable the back to top button
 # -----------------------------------------------------------------------------
 
 navbar_fixed: true
-footer_fixed: true
+footer_fixed: false
 search_enabled: false
 socials_in_search: true
 posts_in_search: true
@@ -264,6 +264,7 @@ filtered_bibtex_keywords:
     award_name,
     bibtex_show,
     blog,
+    ccf,
     code,
     dimensions,
     eprint,
@@ -271,6 +272,7 @@ filtered_bibtex_keywords:
     hal,
     html,
     inspirehep_id,
+    keywords,
     pdf,
     pmid,
     poster,

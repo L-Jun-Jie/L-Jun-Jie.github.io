@@ -7,8 +7,9 @@
 .navbar {
   box-shadow: none;
   border-bottom: 1px solid var(--global-divider-color);
-  background-color: var(--global-bg-color);
-  opacity: 0.95;
+  background-color: var(--global-navbar-bg-color);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
 }
 
 .navbar .dropdown-menu,
@@ -57,10 +58,23 @@
 
   .navbar-brand {
     color: var(--global-text-color);
+    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+    font-size: 1.18rem;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em;
+
+    &:hover {
+      color: var(--global-theme-color);
+    }
   }
 
   .navbar-nav .nav-item .nav-link {
+    position: relative;
+    padding: 0.45rem 0.8rem;
     color: var(--global-text-color);
+    font-size: 0.93rem;
+    font-weight: 500;
+    transition: color 0.15s ease;
 
     &:hover {
       color: var(--global-hover-color);
@@ -69,7 +83,7 @@
 
   .navbar-nav .nav-item.active > .nav-link {
     background-color: inherit;
-    font-weight: bolder;
+    font-weight: 600;
     color: var(--global-theme-color);
 
     &:hover {
@@ -155,9 +169,16 @@
   }
 }
 
+.toggle-container {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.2rem;
+}
+
 #light-toggle {
   padding: 0;
   border: 0;
+  border-radius: 50%;
   background-color: inherit;
   color: var(--global-text-color);
   /* Fix footprint to prevent navbar shifting when icon changes */
@@ -166,9 +187,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
 
   &:hover {
     color: var(--global-hover-color);
+    background-color: var(--global-code-bg-color);
   }
 }
 
@@ -194,8 +219,15 @@
     justify-content: center;
   }
 
-  #light-toggle {
-    transform: translateY(4px);
+  .navbar.navbar-light .navbar-nav .nav-item.active > .nav-link::after {
+    position: absolute;
+    right: 0.8rem;
+    bottom: 0.08rem;
+    left: 0.8rem;
+    height: 2px;
+    border-radius: 999px;
+    background-color: var(--global-theme-color);
+    content: "";
   }
 }
 

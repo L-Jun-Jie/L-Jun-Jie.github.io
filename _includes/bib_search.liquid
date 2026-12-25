@@ -1,4 +1,16 @@
 {% if site.bib_search %}
   <script src="{{ '/assets/js/bibsearch.js' | relative_url | bust_file_cache }}" type="module"></script>
-  <input type="text" id="bibsearch" spellcheck="false" autocomplete="off" class="search bibsearch-form-input" placeholder="Type to filter">
+  <div class="bibsearch-wrapper">
+    <i class="fa-solid fa-magnifying-glass bibsearch-icon" aria-hidden="true"></i>
+    <input
+      type="search"
+      id="bibsearch"
+      spellcheck="false"
+      autocomplete="off"
+      class="search bibsearch-form-input"
+      placeholder="Filter by title, author, venue, CCF rank, or year…"
+      aria-label="Filter publications"
+    >
+  </div>
+  <p id="bibsearch-empty" class="bibsearch-empty unloaded" role="status" aria-live="polite">No matching publications found.</p>
 {% endif %}

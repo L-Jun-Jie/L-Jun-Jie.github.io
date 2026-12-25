@@ -24,3 +24,21 @@ chuan_luo:
   url: https://chuanluocs.github.io/
   aliases:
     - 罗川
+
+kenli_li:
+  name: Kenli Li
+  url: https://csee.hnu.edu.cn/people/likenli
+  aliases:
+    - 李肯立
+
+zhenbang_chen:
+  name: Zhenbang Chen
+  url: https://zbchen.github.io/
+  aliases:
+    - 陈振邦
+
+ji_wang:
+  name: Ji Wang
+  url: https://dblp.org/pid/64/856-1.html
+  aliases:
+    - 王戟

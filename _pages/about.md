@@ -3,6 +3,7 @@ layout: about
 title: about
 permalink: /
 display_title: Junjie Li
+subtitle: "Ph.D. Student in Computer Science · Hunan University"
 html_title: Junjie Li | Hunan University
 images:
   photoswipe: true
@@ -13,14 +14,19 @@ profile:
   alt: Portrait of Junjie Li
   image_circular: false
   more_info: >
-    <p>Changsha, Hunan, China</p>
+    <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Changsha, Hunan, China</p>
+
+research_interests:
+  - Constraint Solving
+  - Program Analysis
 
 selected_papers: true
+selected_projects: true
 social: true
 
 announcements:
   enabled: true
-  scrollable: true
+  scrollable: false
   limit: 5
 ---
 

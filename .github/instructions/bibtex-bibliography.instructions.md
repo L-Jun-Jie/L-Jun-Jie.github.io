@@ -14,7 +14,7 @@ pages use `{% bibliography %}` and can cite keys with `{% cite key %}`.
   escape special characters using LaTeX conventions.
 - Keep keys and field formatting consistent. When removing an entry, check
   references to its key in site content.
-- Retained custom fields include `abstract`, `award`, `code`, `doi`, `html`,
+- Retained custom fields include `abstract`, `award`, `ccf`, `code`, `doi`, `html`,
   `pdf`, `poster`, `preview`, `selected`, and `slides`. Check the rendering
   template for additional fields and their behavior.
 - Bare PDF filenames resolve under `assets/pdf/`; bare preview filenames resolve

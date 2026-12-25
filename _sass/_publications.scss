@@ -38,11 +38,19 @@
 
     li {
       margin-bottom: 1rem;
-      padding: 1rem 1.1rem;
+      padding: 1.05rem 1.2rem;
       border: 1px solid var(--global-divider-color);
       border-left: 3px solid var(--global-theme-color);
-      border-radius: 8px;
+      border-radius: 10px;
       background-color: var(--global-card-bg-color);
+      box-shadow: var(--global-card-shadow);
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+      &:hover {
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+      }
 
       &:last-child {
         margin-bottom: 0;
@@ -81,19 +89,21 @@
       }
 
       .title {
-        margin-bottom: 0.25rem;
-        font-size: 1.02rem;
-        font-weight: bolder;
-        line-height: 1.35;
+        margin-bottom: 0.28rem;
+        color: var(--global-text-color);
+        font-size: 1.03rem;
+        font-weight: 600;
+        line-height: 1.38;
       }
 
       .author,
       .periodical {
         font-size: 0.93rem;
-        line-height: 1.45;
+        line-height: 1.5;
       }
 
       .periodical {
+        margin-top: 0.1rem;
         color: var(--global-text-color-light);
       }
 
@@ -108,8 +118,9 @@
         }
 
         > em {
-          border-bottom: 1px solid;
-          font-weight: 700;
+          border-bottom: 1.5px solid var(--global-prose-link-underline);
+          padding-bottom: 0.5px;
+          font-weight: 600;
           font-style: normal;
         }
 
@@ -134,22 +145,41 @@
       }
 
       .links {
-        margin-top: 0.6rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.42rem;
+        margin-top: 0.7rem;
 
         a.btn {
-          margin-right: 0.35rem;
-          margin-bottom: 0.35rem;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.34rem;
+          margin: 0;
           color: var(--global-text-color);
-          border: 1px solid var(--global-text-color);
-          padding-left: 1rem;
-          padding-right: 1rem;
-          padding-top: 0.25rem;
-          padding-bottom: 0.25rem;
-          margin-left: 0;
+          background-color: var(--global-btn-bg-color);
+          border: 1px solid var(--global-btn-border-color);
+          border-radius: 6px;
+          padding: 0.22rem 0.72rem;
+          font-size: 0.73rem;
+          font-weight: 600;
+          letter-spacing: 0.03em;
 
-          &:hover {
+          i {
+            color: inherit;
+            font-size: 0.66rem;
+            opacity: 0.82;
+          }
+
+          &:hover,
+          &.is-active {
             color: var(--global-theme-color);
             border-color: var(--global-theme-color);
+            background-color: var(--global-code-bg-color);
+
+            i {
+              opacity: 1;
+            }
           }
         }
         a.award.btn {
@@ -197,6 +227,7 @@
 
       .hidden.open {
         max-height: 100em;
+        margin-top: 0.65rem;
         transition-property: 0.15s ease;
         -moz-transition: 0.15s ease;
         -ms-transition: 0.15s ease;
@@ -205,19 +236,195 @@
       }
 
       div.abstract.hidden {
-        border: dashed 1px var(--global-bg-color);
+        border: dashed 1px transparent;
+        border-radius: 6px;
       }
 
       div.abstract.hidden.open {
-        border-color: var(--global-text-color);
+        border-color: var(--global-divider-color);
+        background-color: var(--global-code-bg-color);
+      }
+
+      div.bibtex.hidden {
+        border: 1px solid transparent;
+        border-radius: 6px;
+
+        pre {
+          margin-bottom: 0;
+        }
+      }
+
+      div.bibtex.hidden.open {
+        border-color: var(--global-divider-color);
+        background-color: var(--global-code-bg-color);
       }
     }
     div.award.hidden {
-      border: dashed 1px var(--global-bg-color);
+      border: dashed 1px transparent;
+      border-radius: 6px;
     }
     div.award.hidden.open {
       border-color: var(--global-highlight-color);
     }
+  }
+}
+
+.bibsearch-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.25rem;
+
+  .bibsearch-icon {
+    position: absolute;
+    left: 0.9rem;
+    color: var(--global-text-color-light);
+    font-size: 0.85rem;
+    pointer-events: none;
+  }
+
+  .bibsearch-form-input {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0.55rem 0.95rem 0.55rem 2.35rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 10px;
+    background-color: var(--global-card-bg-color);
+    box-shadow: var(--global-card-shadow);
+    color: var(--global-text-color);
+    font-size: 0.9rem;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+
+    &::placeholder {
+      color: var(--global-text-color-light);
+    }
+
+    &:focus {
+      border-color: var(--global-theme-color);
+      box-shadow: 0 0 0 3px var(--global-code-bg-color);
+      outline: none;
+    }
+  }
+}
+
+.bibsearch-empty {
+  padding: 1.5rem 1rem;
+  margin: 0;
+  border: 1px dashed var(--global-divider-color);
+  border-radius: 10px;
+  color: var(--global-text-color-light);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.venue-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 0.42rem;
+  padding: 0.08rem 0.48rem;
+  border: 1px solid rgba(26, 86, 219, 0.22);
+  border-radius: 5px;
+  color: var(--global-theme-color);
+  background-color: var(--global-code-bg-color);
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  vertical-align: 0.05em;
+  white-space: nowrap;
+}
+
+.venue-badge--preprint {
+  color: #6941c6;
+  background-color: rgba(105, 65, 198, 0.07);
+  border-color: rgba(105, 65, 198, 0.22);
+}
+
+.ccf-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0.25rem;
+  padding: 0.08rem 0.48rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 999px;
+  color: var(--global-text-color);
+  background-color: rgba(130, 130, 130, 0.1);
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+  vertical-align: 0.05em;
+  white-space: nowrap;
+}
+
+.ccf-badge--a {
+  color: #b42318;
+  background-color: rgba(180, 35, 24, 0.08);
+  border-color: rgba(180, 35, 24, 0.26);
+}
+
+.ccf-badge--b {
+  color: #175cd3;
+  background-color: rgba(23, 92, 211, 0.08);
+  border-color: rgba(23, 92, 211, 0.26);
+}
+
+.ccf-badge--c {
+  color: #067647;
+  background-color: rgba(6, 118, 71, 0.08);
+  border-color: rgba(6, 118, 71, 0.26);
+}
+
+html[data-theme="dark"] {
+  .publications ol.bibliography li:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  }
+
+  .venue-badge {
+    border-color: rgba(38, 152, 186, 0.35);
+  }
+
+  .venue-badge--preprint {
+    color: #d6bbfb;
+    background-color: rgba(158, 119, 237, 0.15);
+    border-color: rgba(214, 187, 251, 0.32);
+  }
+
+  .ccf-badge--a {
+    color: #fda29b;
+    background-color: rgba(240, 68, 56, 0.16);
+    border-color: rgba(253, 162, 155, 0.35);
+  }
+
+  .ccf-badge--b {
+    color: #84caff;
+    background-color: rgba(46, 144, 250, 0.16);
+    border-color: rgba(132, 202, 255, 0.35);
+  }
+
+  .ccf-badge--c {
+    color: #6ce9a6;
+    background-color: rgba(18, 183, 106, 0.16);
+    border-color: rgba(108, 233, 166, 0.35);
   }
 }
 

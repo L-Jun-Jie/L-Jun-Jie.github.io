@@ -7,8 +7,9 @@ The site contains an academic profile, publications, projects, news, and CV.
 ## Content and Customization
 
 - Biography and profile: `_pages/about.md`, `assets/img/me.jpg`
-- Publications: `_bibliography/papers.bib`, with PDFs in `assets/pdf/` and previews in `assets/img/publication_preview/`
+- Publications: `_bibliography/papers.bib` (supports optional `ccf = {A|B|C}` venue badges), with PDFs in `assets/pdf/` and previews in `assets/img/publication_preview/`
 - Projects: `_projects/`, rendered by `_pages/projects.md`
+- Experience: `_data/experience.yml`, rendered by `_pages/experience.md`
 - News: `_news/`
 - CV: `_data/cv.yml`, rendered by `_pages/cv.md`
 - Social and contact links: `_data/socials.yml`

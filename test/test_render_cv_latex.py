@@ -22,7 +22,19 @@ class PeopleLinksTest(unittest.TestCase):
                             "highlights": ["Advisor: Prof. Alex Adviser & A. Adviser; Alex Adviserson"],
                         }
                     ],
-                    "Publications": [{"title": "Example paper", "authors": ["A. Adviser", "Self Person", "Unknown Person"]}],
+                    "Publications": [
+                        {
+                            "title": "Example paper",
+                            "authors": ["A. Adviser", "Self Person", "Unknown Person"],
+                            "publisher": "Example Conference",
+                            "ccf": "B",
+                        },
+                        {
+                            "title": "Preprint paper",
+                            "authors": ["Self Person"],
+                            "publisher": "arXiv preprint",
+                        },
+                    ],
                 },
             }
         }
@@ -73,6 +85,12 @@ class PeopleLinksTest(unittest.TestCase):
         output = self.render()
         self.assertIn(r"\name{Self}{Person}", output)
         self.assertIn(r"\href{https://example.org/research/}{#1}", output)
+
+    def test_publication_ccf_rank_renders_only_when_present(self):
+        output = self.render()
+        self.assertIn(r"\emph{Example Conference}\enspace {\small\textcolor{color1}{\textbf{[CCF-B]}}}", output)
+        self.assertIn(r"\emph{arXiv preprint}", output)
+        self.assertNotIn(r"\emph{arXiv preprint}\enspace", output)
 
 
 if __name__ == "__main__":

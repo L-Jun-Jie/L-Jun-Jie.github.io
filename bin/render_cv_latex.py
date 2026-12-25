@@ -277,6 +277,9 @@ def render_header(cv: dict[str, Any], people: PeopleLinks) -> list[str]:
         elif network == "ORCID" and username:
             url = social.get("url") or f"https://orcid.org/{username}"
             contact_parts.append(rf"{href(url, 'ORCID')}")
+        elif network == "DBLP" and (social.get("url") or username):
+            url = social.get("url") or f"https://dblp.org/pid/{username}.html"
+            contact_parts.append(rf"{href(url, 'DBLP')}")
         elif network and username:
             contact_parts.append(tex_escape(f"{network}: {username}"))
 
@@ -371,6 +374,16 @@ def render_education(entries: list[dict[str, Any]], people: PeopleLinks) -> list
     return lines
 
 
+def format_ccf(value: Any) -> str:
+    raw = strip_cjk(value).strip()
+    if not raw:
+        return ""
+    cleaned = re.sub(r"^CCF[\s\-_]*", "", raw, flags=re.IGNORECASE).strip().upper()
+    if cleaned in {"A", "B", "C"}:
+        return f"CCF-{cleaned}"
+    return raw
+
+
 def render_publications(entries: list[dict[str, Any]], self_name: str, people: PeopleLinks) -> list[str]:
     lines = section("Publications")
     for entry in entries:
@@ -382,8 +395,15 @@ def render_publications(entries: list[dict[str, Any]], self_name: str, people: P
 
         authors = author_line(as_list(entry.get("authors") or entry.get("author")), self_name, people)
         metadata: list[str] = []
+        ccf_label = format_ccf(entry.get("ccf", ""))
+        ccf_tex = rf"{{\small\textcolor{{color1}}{{\textbf{{[{tex_escape(ccf_label)}]}}}}}}" if ccf_label else ""
         if entry.get("publisher"):
-            metadata.append(rf"\emph{{{tex_escape(entry['publisher'])}}}")
+            publisher_line = rf"\emph{{{tex_escape(entry['publisher'])}}}"
+            if ccf_tex:
+                publisher_line += rf"\enspace {ccf_tex}"
+            metadata.append(publisher_line)
+        elif ccf_tex:
+            metadata.append(ccf_tex)
         if entry.get("note"):
             metadata.append(rf"{{\small\itshape {tex_escape(entry['note'])}}}")
         if entry.get("summary"):

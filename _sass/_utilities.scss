@@ -180,24 +180,39 @@ html.transition *:after {
 nav[data-toggle="toc"] {
   top: 5rem;
 
+  .nav {
+    display: block;
+  }
+
   .nav .nav > li > a {
-    font-size: 0.75rem;
+    padding-left: 1.25rem;
+    font-size: 0.78rem;
   }
 
   .nav > li > a {
-    color: var(--global-text-color);
-    font-size: 0.75rem;
+    display: block;
+    padding: 0.34rem 0.75rem;
+    border-left: 2px solid var(--global-divider-color);
+    color: var(--global-text-color-light);
+    font-size: 0.83rem;
+    font-weight: 500;
+    line-height: 1.4;
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease;
 
     &:hover {
       color: var(--global-hover-color);
       border-left-color: var(--global-hover-color);
+      text-decoration: none;
     }
   }
 
   .nav-link.active {
     color: var(--global-theme-color);
-    border-left-color: var(--global-theme-color);
-    font-size: 0.75rem;
+    border-left: 2px solid var(--global-theme-color);
+    font-size: 0.83rem;
+    font-weight: 600;
 
     &:hover {
       color: var(--global-hover-color);

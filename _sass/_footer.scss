@@ -26,11 +26,22 @@ footer.fixed-bottom {
 
 footer.sticky-bottom {
   border-top: 1px solid var(--global-divider-color);
-  padding-top: 40px;
-  padding-bottom: 40px;
-  font-size: 0.9rem;
+  padding-top: 1.4rem;
+  padding-bottom: 1.8rem;
+  color: var(--global-footer-text-color);
+  font-size: 0.8rem;
 
   .container {
+    color: var(--global-footer-text-color);
     text-align: center;
+  }
+
+  a {
+    color: inherit;
+
+    &:hover {
+      color: var(--global-theme-color);
+      text-decoration: none;
+    }
   }
 }

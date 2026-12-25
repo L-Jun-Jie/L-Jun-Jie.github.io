@@ -3,7 +3,9 @@
   if (!window.AOS || reducedMotion.matches) return;
 
   // Animate sections as a whole so nested controls retain their own hover styles.
-  const sections = document.querySelectorAll(".home-section, .post:not(.about-page) > article > .publications, .project-grid");
+  const sections = document.querySelectorAll(
+    ".home-section, .post:not(.about-page) > article > .publications, .post:not(.about-page) .project-grid, .experience-timeline"
+  );
   if (!sections.length) return;
 
   function revealAll() {
