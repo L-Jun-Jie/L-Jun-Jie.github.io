@@ -23,6 +23,13 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/projects/";
           },
+        },{id: "nav-experience",
+          title: "Experience",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/experience/";
+          },
         },{id: "nav-cv",
           title: "CV",
           description: "",
@@ -33,14 +40,14 @@ ninja.data = [{
         },{id: "news-started-my-m-sc-in-software-engineering-at-jilin-university-joining-associate-prof-yong-lai-s-group-to-work-on-constraint-solving-and-smt",
           title: 'Started my M.Sc. in Software Engineering at Jilin University, joining Associate Prof. Yong...',
           description: "",
-          section: "News",},{id: "news-paper-accepted-at-tacas-2026-smt-lia-sampling-with-high-diversity-joint-work-with-associate-prof-yong-lai-and-prof-chuan-luo",
-          title: 'Paper accepted at TACAS 2026: SMT(LIA) Sampling with High Diversity — joint work...',
+          section: "News",},{id: "news-paper-accepted-at-tacas-2026-smt-lia-sampling-with-high-diversity",
+          title: 'Paper accepted at TACAS 2026: SMT(LIA) Sampling with High Diversity.',
           description: "",
           section: "News",},{id: "news-excited-to-share-that-i-have-been-admitted-as-a-ph-d-student-at-hunan-university-starting-september-2026-advised-by-prof-yufeng-zhang-looking-forward-to-the-next-chapter",
           title: 'Excited to share that I have been admitted as a Ph.D. student at...',
           description: "",
-          section: "News",},{id: "news-new-preprint-on-arxiv-rellens-relational-reasoning-for-floating-point-constraint-solving-joint-work-with-yufeng-zhang-kenli-li-zhenbang-chen-and-ji-wang",
-          title: 'New preprint on arXiv: RelLens: Relational Reasoning for Floating-Point Constraint Solving — joint...',
+          section: "News",},{id: "news-new-preprint-on-arxiv-rellens-relational-reasoning-for-floating-point-constraint-solving",
+          title: 'New preprint on arXiv: RelLens: Relational Reasoning for Floating-Point Constraint Solving.',
           description: "",
           section: "News",},{id: "projects-bddsampler",
           title: 'BDDSampler',
